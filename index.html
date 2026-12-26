@@ -412,6 +412,7 @@ Overdag HyCare, daarnaast ProtoForge.</div><div class="c">$ help</div><div class
       <a class="btn" href="https://protoforge.nl">Bezoek protoforge.nl</a>
     </div>
     <p class="addr">melle@protoforge.nl</p>
+    <button type="button" class="cookie-settings" data-cookie-settings>Cookie-instellingen</button>
   </div>
 </footer>
 
@@ -648,6 +649,105 @@ Overdag HyCare, daarnaast ProtoForge.</div><div class="c">$ help</div><div class
     var btn = e.target.closest("button[data-cmd]");
     if (btn) run(btn.dataset.cmd);
   });
+})();
+</script>
+
+<style>
+.consent{position:fixed;right:16px;bottom:16px;max-width:24rem;background:var(--ink);color:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 18px 40px rgba(6,18,60,.35);z-index:50;font-size:.95rem}
+.consent[hidden]{display:none}
+.consent p{margin:0 0 14px}
+.consent-actions{display:flex;flex-wrap:wrap;gap:10px}
+.consent .btn{padding:9px 16px;font-size:.95rem;background:none;color:inherit;font-family:inherit;cursor:pointer}
+.consent .btn.solid{background:#fff;border-color:#fff;color:var(--ink)}
+.consent .btn:hover{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.cookie-settings{display:block;margin-top:28px;background:none;border:0;padding:0;color:inherit;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;opacity:.8}
+.cookie-settings:hover{opacity:1}
+@media (max-width:560px){.consent{left:12px;right:12px;bottom:12px;max-width:none}}
+</style>
+<div class="consent" id="consent" role="region" aria-label="Cookies" hidden>
+  <p>Mag ik met Google Analytics bijhouden hoe deze site bezocht wordt? Daarvoor plaatst Google cookies.</p>
+  <div class="consent-actions">
+    <button type="button" class="btn solid" data-consent="granted">Accepteren</button>
+    <button type="button" class="btn" data-consent="denied">Weigeren</button>
+  </div>
+</div>
+<script>
+// Google Analytics only loads after explicit consent (required for analytics cookies in the Netherlands).
+(() => {
+  const CONSENT_STORAGE_KEY = 'analytics-consent';
+  const GOOGLE_TAG_ID = 'GTM-NMWZMKZ4';
+  const banner = document.getElementById('consent');
+  let googleTagLoaded = false;
+
+  function readConsent() {
+    try {
+      return localStorage.getItem(CONSENT_STORAGE_KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storeConsent(value) {
+    try {
+      localStorage.setItem(CONSENT_STORAGE_KEY, value);
+    } catch (error) {
+      // Private mode without storage: the choice only lasts for this visit.
+    }
+  }
+
+  function loadGoogleTag() {
+    if (googleTagLoaded) {
+      return;
+    }
+    googleTagLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GOOGLE_TAG_ID;
+    document.head.appendChild(script);
+  }
+
+  function removeAnalyticsCookies() {
+    document.cookie.split(';').map((cookie) => cookie.split('=')[0].trim()).filter((name) => name.startsWith('_ga')).forEach((name) => {
+      document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname;
+    });
+  }
+
+  banner.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-consent]');
+    if (!button) {
+      return;
+    }
+    const choice = button.dataset.consent;
+    storeConsent(choice);
+    banner.hidden = true;
+    if (choice === 'granted') {
+      loadGoogleTag();
+      return;
+    }
+    if (googleTagLoaded) {
+      removeAnalyticsCookies();
+      location.reload();
+    }
+  });
+
+  document.querySelector('[data-cookie-settings]').addEventListener('click', () => {
+    banner.hidden = false;
+    banner.querySelector('[data-consent]').focus();
+  });
+
+  const consent = readConsent();
+  if (consent === 'granted') {
+    loadGoogleTag();
+    return;
+  }
+  if (consent !== 'denied') {
+    banner.hidden = false;
+  }
 })();
 </script>
 </body>
