@@ -1,0 +1,216 @@
+/* Full-width colour chapters taken from the Wrapped 2026 video. Blue for Melle and AI, green for HyCare, dark with ember for ProtoForge, pale paper for the cv facts. */
+:root {
+  --blue: #1f4fd1;
+  --blue-deep: #0d256d;
+  --sky: #a9d2ff;
+  --green: #0e5932;
+  --mint: #7be8af;
+  --forge: #16231c;
+  --ember: #e8904f;
+  --cream: #f4ede0;
+  --paper: #f3f6fb;
+  --ink: #0d1b3f;
+  --line: rgba(13, 27, 63, 0.16);
+  --sans: var(--font-outfit), "Segoe UI", system-ui, sans-serif;
+  --caps: var(--font-bebas-neue), "Arial Narrow", Impact, sans-serif;
+  --mono: var(--font-jetbrains-mono), ui-monospace, Menlo, Consolas, monospace;
+  --chapter-padding: clamp(56px, 8vw, 104px);
+  --layer-overlap: 28px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.chapter {
+  padding-block: var(--chapter-padding);
+}
+
+.chapter-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.chapter h2 {
+  font-size: clamp(2.6rem, 8vw, 5.6rem);
+}
+
+.chapter .sub {
+  font-size: clamp(1.1rem, 1.9vw, 1.4rem);
+  font-weight: 500;
+  margin-top: 14px;
+  max-width: 32em;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid currentColor;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.big-number {
+  font-size: clamp(4.5rem, 13vw, 9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.big-number + p {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-top: 6px;
+}
+
+/* Chapters slide over each other like stacked cards. */
+.layer {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--layer-overlap) var(--layer-overlap) 0 0;
+  margin-top: calc(var(--layer-overlap) * -1);
+}
+
+.chapter.layer {
+  padding-bottom: calc(var(--chapter-padding) + var(--layer-overlap));
+}
+
+.layer > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.layer h2 {
+  translate: clamp(-3vw, calc(var(--offset-top, 0) * 0.05px), 5vw) 0;
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 50;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--sky), var(--mint), var(--ember));
+  pointer-events: none;
+}
+
+/* Reveals. Everything rests in its final, visible state; ScrollMotion only arms these classes after the first scroll. */
+.reveal-armed {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: none;
+}
+
+.reveal-armed.reveal-pop {
+  transform: translateY(36px) scale(0.9);
+}
+
+.reveal-armed.reveal-mask {
+  opacity: 1;
+  transform: none;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.reveal-mask .mask-in {
+  display: inline-block;
+}
+
+.reveal-armed.reveal-mask .mask-in {
+  transform: translateY(115%);
+}
+
+.reveal-armed.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-armed.reveal-pop.reveal-in {
+  transition:
+    opacity 0.5s ease var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-armed.reveal-mask.reveal-in .mask-in {
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-mask.reveal-done {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

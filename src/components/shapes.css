@@ -1,0 +1,28 @@
+.shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.shapes.flip {
+  transform: scaleX(-1);
+}
+
+.shapes i {
+  position: absolute;
+  left: var(--shape-x);
+  top: var(--shape-top);
+  width: var(--shape-size);
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: rgba(255, 255, 255, 0.08);
+  translate: 0 calc(var(--offset-top-px, 0px) * var(--shape-speed));
+  rotate: calc(var(--offset-top, 0) * var(--shape-rotation) * 1deg);
+}
+
+.shapes i.ring {
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+}

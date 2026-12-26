@@ -1,0 +1,59 @@
+.contact {
+  background: radial-gradient(
+    ellipse 90% 90% at 50% 20%,
+    #3371ec 0%,
+    var(--blue) 50%,
+    var(--blue-deep) 100%
+  );
+  color: #fff;
+  padding-block: var(--chapter-padding);
+}
+
+.contact h2 {
+  font-size: clamp(2.6rem, 8vw, 5.6rem);
+}
+
+.contact h2 .accent {
+  color: var(--sky);
+}
+
+.contact > .wrap > p {
+  margin-top: 18px;
+  font-size: clamp(1.1rem, 1.9vw, 1.4rem);
+  font-weight: 500;
+  max-width: 28em;
+}
+
+.contact .btn.solid {
+  background: #fff;
+  border-color: #fff;
+  color: var(--blue-deep);
+}
+
+.contact .btn:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--blue-deep);
+}
+
+.contact .address {
+  font-size: 1rem;
+}
+
+.cookie-settings {
+  display: block;
+  margin-top: 28px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.cookie-settings:hover {
+  opacity: 1;
+}

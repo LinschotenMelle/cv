@@ -1,0 +1,85 @@
+.protoforge-chapter {
+  background:
+    radial-gradient(ellipse 70% 55% at 80% 12%, #6b4a22 0%, rgba(107, 74, 34, 0) 70%), var(--forge);
+  color: var(--cream);
+}
+
+.protoforge-chapter .chapter-label {
+  color: var(--ember);
+}
+
+.protoforge-chapter h2 {
+  font-family: var(--caps);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: clamp(3.4rem, 11vw, 8rem);
+  line-height: 0.9;
+}
+
+.protoforge-chapter .sub {
+  color: var(--ember);
+}
+
+.protoforge-chapter .shapes i {
+  background: rgba(232, 144, 79, 0.12);
+}
+
+.protoforge-chapter .shapes i.ring {
+  background: none;
+  border-color: rgba(232, 144, 79, 0.3);
+}
+
+.built {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.built h3 {
+  font-family: var(--caps);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+.built ul {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.built li {
+  background: var(--cream);
+  color: #1b1a17;
+  border-radius: 14px;
+  padding: 24px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.built h4 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.built .kind {
+  justify-self: start;
+  background: var(--ember);
+  color: #1b1a17;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .built ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,239 @@
+.intro {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 35%,
+    #3371ec 0%,
+    var(--blue) 45%,
+    var(--blue-deep) 100%
+  );
+  color: #fff;
+  padding-bottom: calc(clamp(48px, 7vw, 96px) + var(--layer-overlap));
+}
+
+.intro > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 22px;
+}
+
+.top strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.top nav a {
+  text-decoration: none;
+  font-weight: 500;
+  padding-block: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.top nav a:hover {
+  border-bottom-color: var(--sky);
+}
+
+.intro h1 {
+  font-size: clamp(2.8rem, 13vw, 10.5rem);
+  overflow-wrap: anywhere;
+  line-height: 0.92;
+  margin-top: clamp(20px, 4vw, 56px);
+  margin-left: -0.03em;
+}
+
+.intro h1 span {
+  display: inline-block;
+}
+
+.intro h1 .first-name {
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  translate: min(calc(var(--scroll-y, 0) * 0.22px), 22vw) 0;
+}
+
+.intro h1 .last-name {
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
+  translate: min(calc(var(--scroll-y, 0) * 0.08px), 6vw) 0;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 72px);
+  margin-top: clamp(28px, 4vw, 56px);
+  align-items: end;
+}
+
+.intro-grid > * {
+  animation: fadeup 0.8s ease 0.35s both;
+}
+
+.intro-grid > * + * {
+  animation-delay: 0.5s;
+}
+
+.lede {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  font-weight: 500;
+  max-width: 24em;
+}
+
+.intro .btn.solid {
+  background: #fff;
+  border-color: #fff;
+  color: var(--blue-deep);
+}
+
+.intro .btn:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--blue-deep);
+}
+
+.mail-text {
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+.worlds h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.worlds > p {
+  margin-top: 6px;
+  font-weight: 500;
+  color: var(--sky);
+}
+
+.world-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.world {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 13rem;
+  padding: 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 40px rgba(6, 18, 60, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.world:hover {
+  border-color: #fff;
+  transform: translateY(-6px) scale(1.02);
+}
+
+.world.hycare {
+  background: radial-gradient(circle at 50% 40%, #1f7a49, var(--green));
+  rotate: max(calc(var(--scroll-y, 0) * -0.006deg), -5deg);
+}
+
+.world.protoforge {
+  background: radial-gradient(circle at 75% 20%, #6b4a22, var(--forge) 70%);
+  rotate: min(calc(var(--scroll-y, 0) * 0.006deg), 5deg);
+  translate: 0 min(calc(var(--scroll-y, 0) * 0.04px), 28px);
+}
+
+.world .name {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.world.protoforge .name,
+.world.protoforge .role {
+  font-family: var(--caps);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.world.protoforge .name {
+  font-size: 1.7rem;
+}
+
+.world .role {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.world.protoforge .role {
+  font-size: 1.9rem;
+}
+
+.world .of {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.world.hycare .of {
+  color: var(--mint);
+}
+
+.world.protoforge .of {
+  color: var(--ember);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(55%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20% -10% -30% -10%);
+  }
+}
+
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .world-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .world {
+    min-height: 0;
+    gap: 28px;
+  }
+}
