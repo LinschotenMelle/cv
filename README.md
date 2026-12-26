@@ -31,6 +31,6 @@ When the content changes, update `SITE_LAST_MODIFIED` in `src/lib/site.ts`: it f
 
 ## Deployment
 
-Railway (service `cv` in the ProtoForge project) builds and deploys every push to `main`. `railway.json` sets the start command and a health check on `/`. `www.mellelinschoten.nl` redirects to `mellelinschoten.nl` (see `next.config.ts`).
+Railway (service `cv` in the ProtoForge project) builds and deploys every push to `main`, using the `build` and `start` scripts from `package.json`. The service has `PORT=8080` set, which is the port its domains point to. `www.mellelinschoten.nl` redirects to `mellelinschoten.nl` (see `next.config.ts`).
 
 The old GitHub Pages address, linschotenmelle.github.io/cv/, is served from the `gh-pages` branch and redirects here.
